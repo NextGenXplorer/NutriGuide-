@@ -29,5 +29,8 @@
     "react-native-screens": "^4.16.0",
     "typescript": "~5.9.2"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "react-refresh": "^0.18.0"
+  }
 }

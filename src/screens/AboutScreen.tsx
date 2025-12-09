@@ -4,9 +4,6 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  TouchableOpacity,
-  Linking,
-  Image,
   Switch,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -14,10 +11,6 @@ import { useTheme } from '../context/ThemeContext';
 
 export default function AboutScreen() {
   const { theme, themeMode, toggleTheme } = useTheme();
-
-  const openLink = (url: string) => {
-    Linking.openURL(url).catch((err) => console.error('Failed to open URL:', err));
-  };
 
   const styles = createStyles(theme);
 
@@ -89,52 +82,6 @@ export default function AboutScreen() {
           <Ionicons name="calendar" size={20} color={theme.mode === 'dark' ? '#fff' : '#27ae60'} />
           <Text style={styles.featureText}>Personalized Meal Plans</Text>
         </View>
-      </View>
-
-      <View style={styles.poweredCard}>
-        <Text style={styles.poweredTitle}>Powered By</Text>
-        <Image
-          source={{ uri: 'https://avatars.githubusercontent.com/u/223625668?s=400&u=3760cffbf5cec0e95bc14deac3725202dfa2eb8e&v=4' }}
-          style={styles.logo}
-        />
-        <Text style={styles.companyName}>NextGenXplorer</Text>
-        <Text style={styles.tagline}>Innovating the Future of Technology</Text>
-
-        <TouchableOpacity
-          style={styles.linkButton}
-          onPress={() => openLink('https://github.com/NextGenXplorer/')}
-        >
-          <Ionicons name="logo-github" size={24} color="#fff" />
-          <Text style={styles.linkText}>GitHub</Text>
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.card}>
-        <Text style={styles.sectionTitle}>Connect With Us 🌐</Text>
-
-        <TouchableOpacity
-          style={styles.contactButton}
-          onPress={() => openLink('https://www.instagram.com/nexgenxplorerr')}
-        >
-          <Ionicons name="logo-instagram" size={24} color="#E4405F" />
-          <Text style={styles.contactText}>@nexgenxplorerr</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.contactButton}
-          onPress={() => openLink('https://whatsapp.com/channel/0029VaU05uG9RZAeiXKyEu06')}
-        >
-          <Ionicons name="logo-whatsapp" size={24} color="#25D366" />
-          <Text style={styles.contactText}>WhatsApp Channel</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.contactButton}
-          onPress={() => openLink('mailto:nxgextra@gmail.com')}
-        >
-          <Ionicons name="mail" size={24} color="#3498db" />
-          <Text style={styles.contactText}>nxgextra@gmail.com</Text>
-        </TouchableOpacity>
       </View>
 
       <View style={styles.versionCard}>
@@ -245,70 +192,6 @@ const createStyles = (theme: any) => StyleSheet.create({
     fontSize: 15,
     color: theme.colors.text,
     marginLeft: 12,
-  },
-  poweredCard: {
-    backgroundColor: theme.colors.card,
-    margin: 15,
-    marginBottom: 0,
-    padding: 25,
-    borderRadius: 15,
-    alignItems: 'center',
-    shadowColor: theme.colors.shadow,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  poweredTitle: {
-    fontSize: 16,
-    color: theme.colors.textSecondary,
-    marginBottom: 15,
-  },
-  logo: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    marginBottom: 15,
-  },
-  companyName: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: theme.colors.text,
-    marginBottom: 8,
-  },
-  tagline: {
-    fontSize: 14,
-    color: theme.colors.textSecondary,
-    textAlign: 'center',
-    marginBottom: 20,
-  },
-  linkButton: {
-    flexDirection: 'row',
-    backgroundColor: theme.colors.text,
-    paddingHorizontal: 24,
-    paddingVertical: 12,
-    borderRadius: 25,
-    alignItems: 'center',
-    gap: 8,
-  },
-  linkText: {
-    color: theme.colors.surface,
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  contactButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: theme.mode === 'dark' ? theme.colors.surface : '#f8f9fa',
-    padding: 15,
-    borderRadius: 12,
-    marginBottom: 12,
-  },
-  contactText: {
-    fontSize: 15,
-    color: theme.colors.text,
-    marginLeft: 15,
-    fontWeight: '500',
   },
   versionCard: {
     backgroundColor: theme.colors.card,
